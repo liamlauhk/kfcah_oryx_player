@@ -1,1 +1,1 @@
-var stream_url = "http://192.168.0.52:8080/rtc/v1/whep/?app=live&stream=livestream";
+var stream_url = "http://192.168.0.52:18080/rtc/v1/whep/?app=live&stream=livestream";
