@@ -1,0 +1,8 @@
+docker run --restart always -d --name oryx `
+-v C:\docker\oryx-data:/data `
+-p 18080:2022 `
+-p 443:2443 `
+-p 1935:1935 `
+-p 8000:8000/udp `
+-p 10080:10080/udp `
+ossrs/oryx:5
