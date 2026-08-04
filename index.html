@@ -8,6 +8,7 @@
     <script type="text/javascript" src="./js/srs.sdk.js"></script>
     <script type="text/javascript" src="./js/winlin.utility.js"></script>
     <script type="text/javascript" src="./js/srs.page.js"></script>
+    <script type="text/javascript" src="./js/config.js"></script>
     <style>
         html,
 		body{
@@ -82,8 +83,9 @@ $(function(){
     //srs_init_whep("#txt_url", query);
 	
 	$("#txt_url").val(
-		"http://192.168.0.52:8080/rtc/v1/whep/?app=live&stream=livestream"
+		stream_url
 	);
+    console.log("stream_url: ", stream_url);
 	
 	
     $("#btn_play").click(startPlay);
