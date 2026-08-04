@@ -1,4 +1,7 @@
-# How to install
+# How to use
+
+## important!!!
+YOU MUST INSTALL Oryx in server first
 
 ## server side
 ### 1. git clone the repo to your web server
