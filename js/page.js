@@ -45,7 +45,7 @@ $(function(){
     startPlay(stream_url)
 
     //auto play
-    if(auto_muted){
+    if(auto_mute){
         $('#rtc_media_player').prop('muted', true);
     }
     window.addEventListener("load", function(){ startPlay(stream_url); });
