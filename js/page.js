@@ -2,9 +2,19 @@ $(function(){
     var sdk = null; // Global handler to do cleanup when republishing.
 
     console.log("#init:");
-    console.log("stream_url: ", stream_url);
-    $('#rtc_media_player').hide();
     var query = parse_query_string();
+    var defaultParameters = new URLSearchParams(defealt_app_and_steam);
+    var useCurrentParameters = query.app && query.stream;
+    var app = useCurrentParameters ? query.app : defaultParameters.get('app');
+    var stream = useCurrentParameters ? query.stream : defaultParameters.get('stream');
+    var streamUrl = new URL(stream_url, window.location.href);
+
+    streamUrl.searchParams.set('app', app);
+    streamUrl.searchParams.set('stream', stream);
+    stream_url = streamUrl.toString();
+    console.log("stream_url: ", stream_url);
+
+    $('#rtc_media_player').hide();
 	console.log("query: ", query);
 
     var startPlay = function(start_Play_url) {
