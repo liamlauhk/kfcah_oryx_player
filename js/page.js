@@ -18,12 +18,13 @@ $(function(){
 
     $('#rtc_media_player').hide();
 	
-    $('#rtc_media_player').addEventListener('click', function(event) {
+    var player = document.getElementById('rtc_media_player');
+    player.addEventListener('click', function(event) {
         event.preventDefault();
         event.stopPropagation();
     }, true);
 
-    $('#rtc_media_player').addEventListener('pause', function() {
+    player.addEventListener('pause', function() {
         if (!player.ended) {
             player.play().catch(function(reason) {
                 console.warn('Unable to resume playback:', reason);
