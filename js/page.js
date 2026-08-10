@@ -51,9 +51,9 @@ $(function(){
         $('#rtc_media_player').prop('muted', true);
         console.warn('For autostart, we should mute it, see https://www.jianshu.com/p/c3c6944eed5a ' +
             'or https://developers.google.com/web/updates/2017/09/autoplay-policy-changes#audiovideo_elements');
-        window.addEventListener("load", function(){ startPlay(); });
+        window.addEventListener("load", function(){ startPlay(stream_url); });
     }
 
-    
-	// $("#toolbar").hide();
+
+	$("#toolbar").hide();
 });
