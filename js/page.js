@@ -1,8 +1,11 @@
 $(function(){
     var sdk = null; // Global handler to do cleanup when republishing.
 
-    console.log("init:");
+    console.log("#init:");
     console.log("stream_url: ", stream_url);
+    $('#rtc_media_player').hide();
+    var query = parse_query_string();
+	console.log("query: ", query);
 
     var startPlay = function(start_Play_url) {
         $('#rtc_media_player').show();
@@ -22,7 +25,7 @@ $(function(){
         // For example: webrtc://r.ossrs.net/live/livestream
         var url = start_Play_url;
 
-        sdk.play(url, {
+            sdk.play(url, {
             videoOnly: $('#ch_videoonly').prop('checked'),
             audioOnly: $('#ch_audioonly').prop('checked'),
         }).then(function(session){
@@ -34,25 +37,18 @@ $(function(){
             console.error(reason);
         });
     };
-
-    $('#rtc_media_player').hide();
-    var query = parse_query_string();
-	console.log("query: ", query);
 	
-    $("#txt_url").val(
-		stream_url
-	);
-	
-    $("#btn_play").click(startPlay($("#txt_url").val()));
+    // for debug use:
+    $("#txt_url").val(stream_url);
+    // $("#btn_play").click(startPlay($("#txt_url").val()));
 
-    // Never play util windows loaded @see https://github.com/ossrs/srs/issues/2732
-    //if (query.autostart === 'true') {
-	if (true) {
+    startPlay(stream_url)
+
+    //auto play
+    if(auto_muted){
         $('#rtc_media_player').prop('muted', true);
-        console.warn('For autostart, we should mute it, see https://www.jianshu.com/p/c3c6944eed5a ' +
-            'or https://developers.google.com/web/updates/2017/09/autoplay-policy-changes#audiovideo_elements');
-        window.addEventListener("load", function(){ startPlay(stream_url); });
     }
+    window.addEventListener("load", function(){ startPlay(stream_url); });
 
 
 	$("#toolbar").hide();
