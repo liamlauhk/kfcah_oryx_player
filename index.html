@@ -35,6 +35,12 @@
         #toolbar{
             display: none;
         }
+        
+        /* Hide the native play/pause button and the center play over button */
+        #rtc_media_player::-webkit-media-controls-play-button,
+        #rtc_media_player::-webkit-media-controls-overlay-play-button {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
@@ -44,9 +50,8 @@
         <input type="text" id="txt_url" class="input-xxlarge" value="">
         <button class="btn btn-primary" id="btn_play">Play</button>
     </div>
-    <video id="rtc_media_player" controls="" autoplay="" style="display: inline-block;"></video>
-
-    <p></p>
+    <video id="rtc_media_player" controls="" autoplay="" style="display: inline-block;
+    "></video>
 </div>
 <script type="text/javascript" src="./js/page.js"></script>
 
